@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 734" width="880" height="734" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t">
+<title id="t">How mapts works: tiles are picked from a pyramid, downsampled with M4 on the server, and stitched into one view</title>
+<rect width="880" height="734" fill="#ffffff"/>
+<text x="20" y="28" fill="#191919" font-size="18" font-weight="600">1. Pick tiles<tspan dx="10" fill="#666666" font-size="16" font-weight="400">each tile splits in two at the next level</tspan></text>
+<text x="20" y="100" fill="#666666" font-size="16" font-weight="400" text-anchor="start">Level 0</text>
+<rect x="101.5" y="76" width="757" height="36" rx="4" fill="#f6f6f4" stroke="#c9c9c4"/>
+<text x="20" y="146" fill="#666666" font-size="16" font-weight="400" text-anchor="start">Level 1</text>
+<rect x="101.5" y="122" width="377" height="36" rx="4" fill="#f6f6f4" stroke="#c9c9c4"/>
+<rect x="481.5" y="122" width="377" height="36" rx="4" fill="#f6f6f4" stroke="#c9c9c4"/>
+<text x="20" y="192" fill="#666666" font-size="16" font-weight="400" text-anchor="start">Level 2</text>
+<rect x="101.5" y="168" width="187" height="36" rx="4" fill="#f6f6f4" stroke="#c9c9c4"/>
+<rect x="291.5" y="168" width="187" height="36" rx="4" fill="#f6f6f4" stroke="#c9c9c4"/>
+<rect x="481.5" y="168" width="187" height="36" rx="4" fill="#f6f6f4" stroke="#c9c9c4"/>
+<rect x="671.5" y="168" width="187" height="36" rx="4" fill="#f6f6f4" stroke="#c9c9c4"/>
+<text x="20" y="238" fill="#666666" font-size="16" font-weight="400" text-anchor="start">Level 3</text>
+<rect x="101.5" y="214" width="92" height="36" rx="4" fill="#f6f6f4" stroke="#c9c9c4"/>
+<rect x="196.5" y="214" width="92" height="36" rx="4" fill="#f6f6f4" stroke="#c9c9c4"/>
+<rect x="291.5" y="214" width="92" height="36" rx="4" fill="#f6f6f4" stroke="#c9c9c4"/>
+<rect x="386.5" y="214" width="92" height="36" rx="4" fill="#f6f6f4" stroke="#257de0" stroke-dasharray="4 3"/>
+<rect x="481.5" y="214" width="92" height="36" rx="4" fill="#257de0" stroke="#257de0"/>
+<rect x="576.5" y="214" width="92" height="36" rx="4" fill="#257de0" stroke="#257de0"/>
+<rect x="671.5" y="214" width="92" height="36" rx="4" fill="#f6f6f4" stroke="#257de0" stroke-dasharray="4 3"/>
+<rect x="766.5" y="214" width="92" height="36" rx="4" fill="#f6f6f4" stroke="#c9c9c4"/>
+<text x="116" y="100" fill="#191919" font-size="16" font-weight="400" text-anchor="start">Overview: one tile for the whole source</text>
+<rect x="531" y="66" width="74" height="194" rx="4" fill="#f47230" fill-opacity="0.14" stroke="#f47230" stroke-width="2"/>
+<text x="568" y="58" fill="#191919" font-size="16" font-weight="600" text-anchor="middle">viewport</text>
+<rect x="101.5" y="273" width="22" height="15" rx="3" fill="#257de0"/>
+<text x="132" y="286" fill="#191919" font-size="16" font-weight="400" text-anchor="start">fetched: at this level one bucket is about one pixel</text>
+<rect x="551.5" y="273" width="22" height="15" rx="3" fill="#f6f6f4" stroke="#257de0" stroke-dasharray="4 3"/>
+<text x="582" y="286" fill="#191919" font-size="16" font-weight="400" text-anchor="start">neighbours, prefetched</text>
+<path d="M20 320H860" stroke="#e3e3df"/>
+<text x="20" y="356" fill="#191919" font-size="18" font-weight="600">2. Downsample with M4<tspan dx="10" fill="#666666" font-size="16" font-weight="400">keep up to four rows per bucket and signal</tspan></text>
+<rect x="20" y="380" width="512" height="130" fill="#f6f6f4"/>
+<path d="M20 380V510" stroke="#c9c9c4" stroke-dasharray="3 3"/>
+<path d="M148 380V510" stroke="#c9c9c4" stroke-dasharray="3 3"/>
+<path d="M276 380V510" stroke="#c9c9c4" stroke-dasharray="3 3"/>
+<path d="M404 380V510" stroke="#c9c9c4" stroke-dasharray="3 3"/>
+<path d="M532 380V510" stroke="#c9c9c4" stroke-dasharray="3 3"/>
+<path d="M24.0 463.1L32.0 462.9L40.0 467.3L48.0 456.9L56.0 455.6L64.0 455.0L72.0 445.9L80.0 450.0L88.0 450.6L96.0 452.0L104.0 438.2L112.0 440.9L120.0 436.1L128.0 448.4L136.0 445.8L144.0 433.8L152.0 450.7L160.0 450.5L168.0 445.3L176.0 445.3L184.0 437.8L192.0 436.3L200.0 446.7L208.0 388.0L216.0 443.6L224.0 446.2L232.0 444.2L240.0 453.9L248.0 455.6L256.0 464.9L264.0 461.2L272.0 465.6L280.0 465.3L288.0 470.4L296.0 468.9L304.0 467.7L312.0 482.7L320.0 484.6L328.0 483.6L336.0 482.9L344.0 477.3L352.0 502.0L360.0 479.4L368.0 476.4L376.0 489.7L384.0 483.7L392.0 492.1L400.0 484.0L408.0 494.2L416.0 491.9L424.0 476.1L432.0 479.1L440.0 490.8L448.0 481.8L456.0 489.6L464.0 477.7L472.0 470.2L480.0 478.4L488.0 479.2L496.0 468.1L504.0 462.7L512.0 465.0L520.0 474.2L528.0 468.3" fill="none" stroke="#666666" stroke-opacity="0.45"/>
+<circle cx="32.0" cy="462.9" r="2.2" fill="#666666"/>
+<circle cx="48.0" cy="456.9" r="2.2" fill="#666666"/>
+<circle cx="56.0" cy="455.6" r="2.2" fill="#666666"/>
+<circle cx="64.0" cy="455.0" r="2.2" fill="#666666"/>
+<circle cx="72.0" cy="445.9" r="2.2" fill="#666666"/>
+<circle cx="80.0" cy="450.0" r="2.2" fill="#666666"/>
+<circle cx="88.0" cy="450.6" r="2.2" fill="#666666"/>
+<circle cx="96.0" cy="452.0" r="2.2" fill="#666666"/>
+<circle cx="104.0" cy="438.2" r="2.2" fill="#666666"/>
+<circle cx="112.0" cy="440.9" r="2.2" fill="#666666"/>
+<circle cx="120.0" cy="436.1" r="2.2" fill="#666666"/>
+<circle cx="128.0" cy="448.4" r="2.2" fill="#666666"/>
+<circle cx="136.0" cy="445.8" r="2.2" fill="#666666"/>
+<circle cx="160.0" cy="450.5" r="2.2" fill="#666666"/>
+<circle cx="168.0" cy="445.3" r="2.2" fill="#666666"/>
+<circle cx="176.0" cy="445.3" r="2.2" fill="#666666"/>
+<circle cx="184.0" cy="437.8" r="2.2" fill="#666666"/>
+<circle cx="192.0" cy="436.3" r="2.2" fill="#666666"/>
+<circle cx="200.0" cy="446.7" r="2.2" fill="#666666"/>
+<circle cx="216.0" cy="443.6" r="2.2" fill="#666666"/>
+<circle cx="224.0" cy="446.2" r="2.2" fill="#666666"/>
+<circle cx="232.0" cy="444.2" r="2.2" fill="#666666"/>
+<circle cx="240.0" cy="453.9" r="2.2" fill="#666666"/>
+<circle cx="248.0" cy="455.6" r="2.2" fill="#666666"/>
+<circle cx="256.0" cy="464.9" r="2.2" fill="#666666"/>
+<circle cx="264.0" cy="461.2" r="2.2" fill="#666666"/>
+<circle cx="288.0" cy="470.4" r="2.2" fill="#666666"/>
+<circle cx="296.0" cy="468.9" r="2.2" fill="#666666"/>
+<circle cx="304.0" cy="467.7" r="2.2" fill="#666666"/>
+<circle cx="312.0" cy="482.7" r="2.2" fill="#666666"/>
+<circle cx="320.0" cy="484.6" r="2.2" fill="#666666"/>
+<circle cx="328.0" cy="483.6" r="2.2" fill="#666666"/>
+<circle cx="336.0" cy="482.9" r="2.2" fill="#666666"/>
+<circle cx="344.0" cy="477.3" r="2.2" fill="#666666"/>
+<circle cx="360.0" cy="479.4" r="2.2" fill="#666666"/>
+<circle cx="368.0" cy="476.4" r="2.2" fill="#666666"/>
+<circle cx="376.0" cy="489.7" r="2.2" fill="#666666"/>
+<circle cx="384.0" cy="483.7" r="2.2" fill="#666666"/>
+<circle cx="392.0" cy="492.1" r="2.2" fill="#666666"/>
+<circle cx="416.0" cy="491.9" r="2.2" fill="#666666"/>
+<circle cx="424.0" cy="476.1" r="2.2" fill="#666666"/>
+<circle cx="432.0" cy="479.1" r="2.2" fill="#666666"/>
+<circle cx="440.0" cy="490.8" r="2.2" fill="#666666"/>
+<circle cx="448.0" cy="481.8" r="2.2" fill="#666666"/>
+<circle cx="456.0" cy="489.6" r="2.2" fill="#666666"/>
+<circle cx="464.0" cy="477.7" r="2.2" fill="#666666"/>
+<circle cx="472.0" cy="470.2" r="2.2" fill="#666666"/>
+<circle cx="480.0" cy="478.4" r="2.2" fill="#666666"/>
+<circle cx="488.0" cy="479.2" r="2.2" fill="#666666"/>
+<circle cx="496.0" cy="468.1" r="2.2" fill="#666666"/>
+<circle cx="512.0" cy="465.0" r="2.2" fill="#666666"/>
+<circle cx="520.0" cy="474.2" r="2.2" fill="#666666"/>
+<path d="M24.0 463.1L40.0 467.3L144.0 433.8L152.0 450.7L208.0 388.0L272.0 465.6L280.0 465.3L352.0 502.0L400.0 484.0L408.0 494.2L504.0 462.7L528.0 468.3" fill="none" stroke="#f47230" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="24.0" cy="463.1" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="40.0" cy="467.3" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="144.0" cy="433.8" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="152.0" cy="450.7" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="208.0" cy="388.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="272.0" cy="465.6" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="280.0" cy="465.3" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="352.0" cy="502.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="400.0" cy="484.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="408.0" cy="494.2" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="504.0" cy="462.7" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="528.0" cy="468.3" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="1.5"/>
+<text x="20" y="534" fill="#666666" font-size="16" font-weight="400" text-anchor="start">Four buckets, drawn wide. On screen each one is about a pixel.</text>
+<circle cx="573" cy="399" r="5" fill="#f47230"/>
+<text x="588" y="405" fill="#191919" font-size="16" font-weight="600" text-anchor="start">first, last, min and max:</text>
+<text x="588" y="427" fill="#191919" font-size="16" font-weight="400" text-anchor="start">returned, unchanged</text>
+<circle cx="573" cy="459" r="2.6" fill="#666666"/>
+<text x="588" y="465" fill="#191919" font-size="16" font-weight="600" text-anchor="start">every other row:</text>
+<text x="588" y="487" fill="#191919" font-size="16" font-weight="400" text-anchor="start">not sent at this level</text>
+<path d="M20 556H860" stroke="#e3e3df"/>
+<text x="20" y="592" fill="#191919" font-size="18" font-weight="600">3. Stitch one view<tspan dx="10" fill="#666666" font-size="16" font-weight="400">from the best tiles at hand</tspan></text>
+<rect x="20" y="614" width="394" height="106" rx="8" fill="none" stroke="#e3e3df" stroke-width="1.5"/>
+<rect x="546" y="614" width="314" height="106" rx="8" fill="none" stroke="#e3e3df" stroke-width="1.5"/>
+<text x="36" y="634" fill="#666666" font-size="15" font-weight="400" text-anchor="start">Browser</text>
+<text x="562" y="634" fill="#666666" font-size="15" font-weight="400" text-anchor="start">Server</text>
+<rect x="36" y="644" width="108" height="60" rx="6" fill="#f6f6f4" stroke="#c9c9c4" stroke-width="1.5"/>
+<text x="90" y="670" fill="#191919" font-size="16" font-weight="600" text-anchor="middle">Your chart</text>
+<text x="90" y="691" fill="#666666" font-size="15" font-weight="400" text-anchor="middle">any library</text>
+<rect x="248" y="644" width="150" height="60" rx="6" fill="#f6f6f4" stroke="#257de0" stroke-width="1.5"/>
+<text x="323" y="670" fill="#191919" font-size="16" font-weight="600" text-anchor="middle">TileController</text>
+<text x="323" y="691" fill="#666666" font-size="15" font-weight="400" text-anchor="middle">cache, stitch</text>
+<rect x="562" y="644" width="122" height="60" rx="6" fill="#f6f6f4" stroke="#00b894" stroke-width="1.5"/>
+<text x="623" y="670" fill="#191919" font-size="16" font-weight="600" text-anchor="middle">mapts</text>
+<text x="623" y="691" fill="#666666" font-size="15" font-weight="400" text-anchor="middle">DuckDB, M4</text>
+<rect x="750" y="644" width="94" height="60" rx="6" fill="#f6f6f4" stroke="#c9c9c4" stroke-width="1.5"/>
+<text x="797" y="670" fill="#191919" font-size="16" font-weight="600" text-anchor="middle">Parquet</text>
+<text x="797" y="691" fill="#666666" font-size="15" font-weight="400" text-anchor="middle">source</text>
+<path d="M150 665H242M235 660.5L242 665L235 669.5" fill="none" stroke="#666666" stroke-width="1.5"/>
+<text x="196" y="658" fill="#191919" font-size="15" font-weight="400" text-anchor="middle">viewport</text>
+<path d="M242 683H150M157 678.5L150 683L157 687.5" fill="none" stroke="#666666" stroke-width="1.5"/>
+<text x="196" y="700" fill="#191919" font-size="15" font-weight="400" text-anchor="middle">view</text>
+<path d="M404 665H556M549 660.5L556 665L549 669.5" fill="none" stroke="#666666" stroke-width="1.5"/>
+<text x="480" y="658" fill="#191919" font-size="15" font-weight="400" text-anchor="middle">HTTP window</text>
+<path d="M556 683H404M411 678.5L404 683L411 687.5" fill="none" stroke="#666666" stroke-width="1.5"/>
+<text x="480" y="700" fill="#191919" font-size="15" font-weight="400" text-anchor="middle">Arrow rows</text>
+<path d="M744 674H690M697 669.5L690 674L697 678.5" fill="none" stroke="#666666" stroke-width="1.5"/>
+</svg>

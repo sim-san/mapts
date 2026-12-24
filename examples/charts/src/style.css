@@ -1,0 +1,99 @@
+/* Colors: the first four categorical slots of a palette validated for colour-blind
+   separation on these two surfaces. Charts read them once at start (see main.ts). */
+:root {
+  color-scheme: light dark;
+  --page: #f6f6f4;
+  --surface: #ffffff;
+  --border: #e3e3df;
+  --text: #191919;
+  --muted: #666666;
+  --grid: #ececea;
+  --error: #b3261e;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #111111;
+    --surface: #191919;
+    --border: #2e2e2e;
+    --text: #efefef;
+    --muted: #9c9c9c;
+    --grid: #2a2a2a;
+    --error: #f2857d;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --series-4: #d28e05;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+header, main { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 28px;
+  padding-bottom: 20px;
+}
+h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+h1 img { vertical-align: -4px; margin-right: 8px; }
+header p { margin: 2px 0 0; color: var(--muted); }
+
+nav { display: flex; padding: 3px; background: var(--border); border-radius: 10px; }
+nav a {
+  padding: 6px 14px;
+  border-radius: 8px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+nav a:hover { color: var(--text); }
+nav a[aria-current] { background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 0 0 12px; }
+.stats div, .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.stats div { padding: 12px 16px; }
+dt { color: var(--muted); font-size: 13px; }
+dd { margin: 0; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+dd small { color: var(--muted); font-size: 13px; font-weight: 400; }
+
+.card { padding: 16px; }
+#chart { height: 480px; min-width: 0; }
+#hint { color: var(--muted); font-size: 13px; margin: 10px 4px 32px; }
+#error {
+  margin: 0 0 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--error);
+  border-radius: 12px;
+  color: var(--error);
+  white-space: pre-line;
+}
+code { font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* uPlot's legend above the plot, left-aligned like the other charts', in the page colors. */
+.uplot { display: flex; flex-direction: column-reverse; }
+.uplot .u-legend { color: var(--text); font-size: 13px; margin: 0; padding: 0 0 8px 40px; text-align: left; }
+.uplot .u-legend .u-marker { border-radius: 2px; }
+
+@media (max-width: 600px) {
+  header, main { padding: 0 12px; }
+  header { padding-top: 16px; padding-bottom: 12px; }
+  h1 { font-size: 22px; }
+  .stats { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stats div { padding: 8px 12px; }
+  dd { font-size: 18px; }
+  .card { padding: 8px; }
+  #chart { height: 380px; }
+}

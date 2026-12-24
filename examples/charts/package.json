@@ -1,0 +1,32 @@
+{
+  "name": "@mapts/example-charts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "uv run --directory ../../python python ../examples/server/generate.py",
+    "data:real": "uv run --directory ../../python --with h5py python ../examples/server/download.py",
+    "api": "uv run --directory ../../python --extra fastapi --with uvicorn uvicorn app:app --app-dir ../examples/server --port 8000",
+    "api:real": "MAPTS_SOURCE=../examples/server/data/real.parquet pnpm run api",
+    "smoke": "MAPTS_SMOKE_SOURCE=../examples/server/data/example.parquet uv run --directory ../../python pytest tests/test_example.py -k smoke -s",
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@mapts/chartjs": "workspace:^",
+    "@mapts/core": "workspace:^",
+    "@mapts/echarts": "workspace:^",
+    "@mapts/plotly": "workspace:^",
+    "@mapts/uplot": "workspace:^",
+    "chart.js": "^4.6.3",
+    "chartjs-adapter-date-fns": "^3.0.0",
+    "chartjs-plugin-zoom": "^3.0.2",
+    "date-fns": "^4.4.0",
+    "echarts": "^6.1.0",
+    "plotly.js-basic-dist-min": "^4.4.0",
+    "uplot": "^1.6.32"
+  },
+  "devDependencies": {
+    "vite": "^8.3.5"
+  }
+}

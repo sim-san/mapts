@@ -1,0 +1,57 @@
+{
+  "name": "@mapts/chartjs",
+  "version": "0.0.0",
+  "description": "Chart.js adapter for @mapts/core.",
+  "keywords": [
+    "chartjs",
+    "time-series",
+    "timeseries",
+    "downsampling",
+    "m4",
+    "lod",
+    "pan",
+    "zoom",
+    "chart"
+  ],
+  "homepage": "https://github.com/sim-san/mapts#readme",
+  "bugs": {
+    "url": "https://github.com/sim-san/mapts/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sim-san/mapts.git",
+    "directory": "packages/chartjs"
+  },
+  "author": "Simon Sander",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@mapts/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mapts/core": "workspace:^"
+  },
+  "devDependencies": {
+    "chart.js": "^4.6.3"
+  },
+  "peerDependencies": {
+    "chart.js": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

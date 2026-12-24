@@ -1,0 +1,54 @@
+{
+  "name": "@mapts/plotly",
+  "version": "0.0.0",
+  "description": "Plotly adapter for @mapts/core.",
+  "keywords": [
+    "plotly",
+    "time-series",
+    "timeseries",
+    "downsampling",
+    "m4",
+    "lod",
+    "pan",
+    "zoom",
+    "chart"
+  ],
+  "homepage": "https://github.com/sim-san/mapts#readme",
+  "bugs": {
+    "url": "https://github.com/sim-san/mapts/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sim-san/mapts.git",
+    "directory": "packages/plotly"
+  },
+  "author": "Simon Sander",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@mapts/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mapts/core": "workspace:^"
+  },
+  "devDependencies": {
+    "plotly.js-basic-dist-min": "^4.4.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

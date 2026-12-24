@@ -1,0 +1,57 @@
+{
+  "name": "@mapts/core",
+  "version": "0.0.0",
+  "description": "Framework-free tile pyramid client for smooth pan and zoom over very large time series.",
+  "keywords": [
+    "time-series",
+    "timeseries",
+    "downsampling",
+    "m4",
+    "lod",
+    "level-of-detail",
+    "tiles",
+    "pan",
+    "zoom",
+    "chart",
+    "arrow",
+    "duckdb"
+  ],
+  "homepage": "https://github.com/sim-san/mapts#readme",
+  "bugs": {
+    "url": "https://github.com/sim-san/mapts/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sim-san/mapts.git",
+    "directory": "packages/core"
+  },
+  "author": "Simon Sander",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@mapts/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@uwdata/flechette": "^2.7.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

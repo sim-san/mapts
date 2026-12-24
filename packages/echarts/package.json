@@ -1,0 +1,57 @@
+{
+  "name": "@mapts/echarts",
+  "version": "0.0.0",
+  "description": "ECharts adapter for @mapts/core.",
+  "keywords": [
+    "echarts",
+    "time-series",
+    "timeseries",
+    "downsampling",
+    "m4",
+    "lod",
+    "pan",
+    "zoom",
+    "chart"
+  ],
+  "homepage": "https://github.com/sim-san/mapts#readme",
+  "bugs": {
+    "url": "https://github.com/sim-san/mapts/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sim-san/mapts.git",
+    "directory": "packages/echarts"
+  },
+  "author": "Simon Sander",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@mapts/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mapts/core": "workspace:^"
+  },
+  "devDependencies": {
+    "echarts": "^6.1.0"
+  },
+  "peerDependencies": {
+    "echarts": "^6.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

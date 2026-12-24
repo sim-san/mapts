@@ -1,0 +1,18 @@
+.DS_Store
+node_modules/
+# Package builds, the example app's Vite build, and uv build output
+dist/
+*.tgz
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+# The generated example source (pnpm data)
+examples/server/data/
+# Browser automation scratch output
+.playwright-mcp/
+# Internal working files, kept out of the public repository
+.scratch/
+CLAUDE.md
+docs/agents/
+docs/lod-tiles-concept.md

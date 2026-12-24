@@ -1,0 +1,3 @@
+# Own server, not a layer over Mosaic's duckdb-server
+
+Mosaic's Python `duckdb-server` executes arbitrary client-sent SQL with no auth, validation or read-only mode, exposes no public API to extend, and broke its protocol five times between September and October 2026. We need a narrow, validated trust boundary (column names, integer bounds, capped `max_points`), and the only reusable piece was ~6 lines of Arrow streaming. So the Python package depends on `duckdb` and `pyarrow` only and serves its own endpoints. Interop with Mosaic happens on the client instead: the core takes a pluggable transport, and a later SQL transport can talk to DuckDB-WASM or an unmodified Mosaic server in trusted setups. Details: `docs/research/mosaic-python-server.md`.

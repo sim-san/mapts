@@ -1,0 +1,57 @@
+{
+  "name": "@mapts/uplot",
+  "version": "0.0.0",
+  "description": "uPlot adapter for @mapts/core.",
+  "keywords": [
+    "uplot",
+    "time-series",
+    "timeseries",
+    "downsampling",
+    "m4",
+    "lod",
+    "pan",
+    "zoom",
+    "chart"
+  ],
+  "homepage": "https://github.com/sim-san/mapts#readme",
+  "bugs": {
+    "url": "https://github.com/sim-san/mapts/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sim-san/mapts.git",
+    "directory": "packages/uplot"
+  },
+  "author": "Simon Sander",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "@mapts/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@mapts/core": "workspace:^"
+  },
+  "devDependencies": {
+    "uplot": "^1.6.32"
+  },
+  "peerDependencies": {
+    "uplot": "^1.6.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

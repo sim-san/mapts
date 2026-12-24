@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>mapts examples</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M4 14L21 7V50L4 57Z' fill='%23257de0'/%3E%3Cpath d='M23.5 7L40.5 14V57L23.5 50Z' fill='%23257de0'/%3E%3Cpath d='M43 14L60 7V50L43 57Z' fill='%23257de0'/%3E%3Cpath d='M9 41L21 27L33 43L44 23L55 31' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M4 14L21 7V50L4 57Z' fill='%23257de0'/%3E%3Cpath d='M23.5 7L40.5 14V57L23.5 50Z' fill='%23257de0'/%3E%3Cpath d='M43 14L60 7V50L43 57Z' fill='%23257de0'/%3E%3Cpath d='M9 41L21 27L33 43L44 23L55 31' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" alt="" aria-hidden="true" width="28" height="28" />mapts</h1>
+        <p>Pan and zoom a very large time series like a map. Same tiles, your chart library.</p>
+      </div>
+      <nav id="libs" aria-label="Chart library"></nav>
+    </header>
+    <main>
+      <dl class="stats">
+        <div><dt>Rows in source</dt><dd id="stat-source">–</dd></div>
+        <div><dt>Rows in view</dt><dd id="stat-view">–</dd></div>
+        <div><dt>Tile requests</dt><dd id="stat-requests">0</dd></div>
+        <div><dt>Status</dt><dd id="stat-status">loading</dd></div>
+      </dl>
+      <p id="error" role="alert" hidden></p>
+      <section class="card"><div id="chart"></div></section>
+      <p id="hint"></p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
