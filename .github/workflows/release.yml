@@ -77,9 +77,18 @@ jobs:
       url: https://pypi.org/project/mapts/
     permissions:
       id-token: write
+      contents: write # the GitHub release
     steps:
       - uses: actions/download-artifact@v8
         with:
           name: python-dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+      - name: GitHub release
+        run: |
+          version="${GITHUB_REF_NAME#py-v}"
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --latest=false \
+            --title "mapts $version (Python)" \
+            --notes "Install: \`pip install mapts==$version\` · https://pypi.org/project/mapts/$version/ · [Changelog](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/python/CHANGELOG.md)"
+        env:
+          GH_TOKEN: ${{ github.token }}
