@@ -1,6 +1,6 @@
 {
   "name": "@mapts/chartjs",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Chart.js adapter for @mapts/core.",
   "keywords": [
     "chartjs",

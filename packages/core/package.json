@@ -1,6 +1,6 @@
 {
   "name": "@mapts/core",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Framework-free tile pyramid client for smooth pan and zoom over very large time series.",
   "keywords": [
     "time-series",
